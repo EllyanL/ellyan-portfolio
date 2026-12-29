@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verba — Revisão e Consulta de Contratos com IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rail: #f7f7f5;
+      --canvas: #f1f1ee;
+      --white: #ffffff;
+      --ink: #161616;
+      --ink-2: #4b5563;
+      --muted: #78716c;
+      --line: #e5e5e0;
+      --accent: #18181b;
+      --hl: #fef08a;
+      --hl-border: #eab308;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--canvas); color: var(--ink);
+      height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    .topbar {
+      height: 52px; background: var(--white); border-bottom: 1px solid var(--line);
+      padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .top-left { display: flex; align-items: center; gap: 14px; }
+    .brand {
+      display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.94rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 24px; height: 24px; border-radius: 6px; background: var(--ink); color: #fff;
+      display: grid; place-items: center; font-size: 0.78rem; font-weight: 700;
+    }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--muted);
+      padding-left: 14px; border-left: 1px solid var(--line);
+    }
+    .breadcrumb strong { color: var(--ink); font-weight: 500; }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .status-chip {
+      font-size: 0.76rem; font-weight: 500; color: #166534; background: #f0fdf4;
+      border: 1px solid #bbf7d0; padding: 4px 10px; border-radius: 6px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .status-chip span { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; }
+    .meta-mono {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--muted);
+      background: var(--rail); border: 1px solid var(--line); padding: 4px 9px; border-radius: 6px;
+    }
+
+    /* 3-pane workspace */
+    .workspace {
+      flex: 1; display: grid; grid-template-columns: 236px 1fr 390px; min-height: 0;
+    }
+
+    /* Left sidebar */
+    aside {
+      background: var(--rail); border-right: 1px solid var(--line);
+      padding: 16px 12px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto;
+    }
+    .btn-upload {
+      width: 100%; padding: 9px 12px; border-radius: 8px; background: var(--white);
+      border: 1px solid var(--line); color: var(--ink); font-family: inherit;
+      font-size: 0.83rem; font-weight: 600; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 7px; transition: border-color 0.15s;
+    }
+    .btn-upload:hover { border-color: #a8a29e; }
+    .group-title {
+      font-size: 0.71rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); padding: 0 8px 6px;
+    }
+    .doc-list { display: grid; gap: 3px; }
+    .doc-btn {
+      width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+      border-radius: 8px; padding: 9px 10px; cursor: pointer; font-family: inherit;
+      display: flex; align-items: flex-start; gap: 9px; transition: background 0.15s;
+    }
+    .doc-btn:hover { background: rgba(0, 0, 0, 0.03); }
+    .doc-btn.active { background: var(--white); border-color: var(--line); box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .doc-btn svg { flex-shrink: 0; margin-top: 2px; color: var(--muted); }
+    .doc-btn.active svg { color: var(--ink); }
+    .doc-name { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink); word-break: break-word; }
+    .doc-sub { display: block; font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+
+    .aside-foot {
+      margin-top: auto; padding: 12px 10px 4px; border-top: 1px solid var(--line);
+      font-size: 0.74rem; color: var(--muted); display: grid; gap: 6px;
+    }
+    .kv { display: flex; justify-content: space-between; }
+    .kv strong { color: var(--ink-2); font-weight: 600; }
+
+    /* Center document viewer */
+    .viewer-pane {
+      background: var(--canvas); display: flex; flex-direction: column; min-height: 0;
+    }
+    .viewer-bar {
+      height: 40px; padding: 0 20px; border-bottom: 1px solid var(--line);
+      background: #f8f8f6; display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.78rem; color: var(--muted); flex-shrink: 0;
+    }
+    .viewer-scroll {
+      flex: 1; overflow-y: auto; padding: 26px 28px 40px;
+    }
+    .paper {
+      background: var(--white); max-width: 680px; margin: 0 auto;
+      padding: 46px 52px; border: 1px solid #e2e2dc; border-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      font-family: 'Newsreader', Georgia, serif; font-size: 1.01rem; line-height: 1.72; color: #1f2937;
+    }
+    .paper-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 24px;
+      font-family: 'Inter', sans-serif; font-size: 0.74rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .paper h2 {
+      font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 700;
+      letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .clause { margin-bottom: 20px; padding: 10px 12px; margin-left: -12px; margin-right: -12px; border-radius: 6px; transition: background 0.3s; }
+    .clause h3 {
+      font-family: 'Inter', sans-serif; font-size: 0.84rem; font-weight: 700; color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .clause.highlighted {
+      background: var(--hl);
+      box-shadow: inset 3px 0 0 var(--hl-border);
+    }
+
+    /* Right AI panel */
+    .ai-pane {
+      background: var(--white); border-left: 1px solid var(--line);
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    .ai-head {
+      padding: 13px 18px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ai-head strong { font-size: 0.86rem; font-weight: 600; }
+    .ai-head span { font-size: 0.75rem; color: var(--muted); }
+
+    .chat-list {
+      flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .q-msg {
+      align-self: flex-end; max-width: 88%; background: var(--ink); color: #fff;
+      padding: 10px 14px; border-radius: 12px 12px 2px 12px; font-size: 0.85rem; line-height: 1.5;
+    }
+    .a-msg {
+      align-self: flex-start; width: 100%; background: var(--rail); border: 1px solid var(--line);
+      padding: 14px 15px; border-radius: 2px 12px 12px 12px; font-size: 0.85rem; line-height: 1.58; color: #1f2937;
+    }
+    .a-msg ul { margin: 8px 0 10px 16px; display: grid; gap: 5px; }
+    .cite-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .cite-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; font-weight: 500;
+      color: var(--blue); background: var(--blue-soft); border: 1px solid #bfdbfe;
+      padding: 3px 8px; border-radius: 5px; cursor: pointer;
+    }
+    .cite-btn:hover { background: #dbeafe; }
+
+    .suggestions {
+      padding: 10px 14px 0; display: flex; flex-wrap: wrap; gap: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .sug-btn {
+      background: var(--white); border: 1px solid var(--line); color: var(--ink-2);
+      padding: 5px 10px; border-radius: 6px; font-size: 0.76rem; font-family: inherit;
+      cursor: pointer; transition: 0.15s;
+    }
+    .sug-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+    .composer {
+      padding: 12px 14px 16px; display: flex; gap: 8px;
+    }
+    .composer input {
+      flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+      font-family: inherit; font-size: 0.85rem; color: var(--ink); background: var(--rail);
+    }
+    .composer input:focus { outline: none; border-color: var(--ink); background: var(--white); }
+    .composer button {
+      padding: 0 14px; border-radius: 8px; border: none; background: var(--ink); color: #fff;
+      font-family: inherit; font-size: 0.83rem; font-weight: 600; cursor: pointer;
+    }
+    .composer button:hover { background: #27272a; }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr 350px; }
+      aside { display: none; }
+    }
+    @media (max-width: 780px) {
+      body { height: auto; overflow: auto; }
+      .workspace { grid-template-columns: 1fr; }
+      .paper { padding: 26px 22px; }
+      .ai-pane { border-left: none; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-left">
+      <div class="brand"><span class="brand-mark">V</span> Verba</div>
+      <div class="breadcrumb">
+        <span>Projetos / Jurídico</span>
+        <span>/</span>
+        <strong id="activeDocName">Contrato_Prestacao_Servicos.pdf</strong>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="meta-mono">RAG · LiteLLM</span>
+      <span class="status-chip"><span></span> 3 documentos indexados</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside>
+      <button type="button" class="btn-upload">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Enviar PDF ou DOCX
+      </button>
+
+      <div>
+        <div class="group-title">Documentos na pasta</div>
+        <div class="doc-list">
+          <button type="button" class="doc-btn active" data-doc="Contrato_Prestacao_Servicos.pdf">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <div>
+              <span class="doc-name">Contrato_Prestacao_Servicos.pdf</span>
+              <span class="doc-sub">14 páginas · 42 blocos</span>
+            </div>
+          </button>
+          <button type="button" class="doc-btn" data-doc="Anexo_Escopo_Entregaveis.pdf">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <div>
+              <span class="doc-name">Anexo_Escopo_Entregaveis.pdf</span>
+              <span class="doc-sub">6 páginas · 19 blocos</span>
+            </div>
+          </button>
+          <button type="button" class="doc-btn" data-doc="Politica_SLA_Suporte.docx">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <div>
+              <span class="doc-name">Politica_SLA_Suporte.docx</span>
+              <span class="doc-sub">9 páginas · 28 blocos</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="aside-foot">
+        <div class="kv"><span>Modo de resposta</span><strong>Estrito ao texto</strong></div>
+        <div class="kv"><span>Citações</span><strong>Obrigatórias</strong></div>
+        <div class="kv"><span>Última indexação</span><strong>Hoje, 14:12</strong></div>
+      </div>
+    </aside>
+
+    <section class="viewer-pane">
+      <div class="viewer-bar">
+        <span>Visualização do documento original</span>
+        <span>Página 4 de 14 · 100%</span>
+      </div>
+      <div class="viewer-scroll" id="viewerScroll">
+        <article class="paper">
+          <div class="paper-head">
+            <span>Instrumento Particular de Prestação de Serviços</span>
+            <span>Pág. 4</span>
+          </div>
+
+          <h2>Seção III — Prazos, Revisões e Rescisão</h2>
+
+          <div class="clause" id="clausula-6">
+            <h3>Cláusula 6 — Entregáveis e Rodadas de Revisão</h3>
+            <p>
+              6.1. O desenvolvimento compreende exclusivamente os itens descritos no Anexo I. Estão incluídas até <strong>2 (duas) rodadas de revisão</strong> sobre o escopo aprovado, a serem solicitadas em até 7 dias corridos após a entrega de homologação. Alterações estruturais ou novas funcionalidades serão objeto de aditivo próprio.
+            </p>
+          </div>
+
+          <div class="clause highlighted" id="clausula-7">
+            <h3>Cláusula 7 — Cancelamento e Rescisão Antecipada</h3>
+            <p>
+              7.1. Qualquer das partes poderá solicitar a rescisão mediante aviso prévio escrito com antecedência mínima de <strong>15 (quinze) dias corridos</strong>.
+            </p>
+            <p style="margin-top:8px;">
+              7.2. Ocorrendo cancelamento antes do início efetivo da execução, o valor do sinal será restituído integralmente em até 5 dias úteis. Caso a rescisão ocorra durante a execução, serão devidas as entregas já concluídas acrescidas de multa compensatória de <strong>10% (dez por cento) sobre o saldo remanescente</strong>.
+            </p>
+          </div>
+
+          <div class="clause" id="clausula-8">
+            <h3>Cláusula 8 — Infraestrutura e Contas de Terceiros</h3>
+            <p>
+              8.1. Domínios, serviços de hospedagem em nuvem e chaves de APIs externas serão contratados diretamente em titularidade da CONTRATANTE, que manterá plena propriedade administrativa sobre seus ambientes e faturamento.
+            </p>
+          </div>
+
+          <div class="clause" id="clausula-9">
+            <h3>Cláusula 9 — Garantia Técnica</h3>
+            <p>
+              9.1. Após a aprovação final, fica assegurado o prazo de <strong>30 (trinta) dias corridos</strong> de garantia exclusiva para correção de eventuais defeitos técnicos no código entregue, não caracterizando contrato de manutenção mensal contínua.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ai-pane">
+      <div class="ai-head">
+        <strong>Consulta assistida</strong>
+        <span>Baseada nas fontes selecionadas</span>
+      </div>
+
+      <div class="chat-list" id="chatList">
+        <div class="q-msg">
+          O que o contrato prevê em caso de cancelamento no meio do projeto?
+        </div>
+
+        <div class="a-msg">
+          Pela <strong>Cláusula 7</strong>, o cancelamento durante a execução exige:
+          <ul>
+            <li>Aviso prévio por escrito com pelo menos <strong>15 dias corridos</strong>.</li>
+            <li>Pagamento proporcional às entregas já finalizadas.</li>
+            <li>Multa compensatória de <strong>10% sobre o saldo restante</strong>.</li>
+          </ul>
+          Se o cancelamento ocorrer antes do início dos trabalhos, não há multa e o sinal é devolvido em até 5 dias úteis.
+          <div class="cite-row">
+            <button type="button" class="cite-btn" data-target="clausula-7">Pág. 4 · Cláusula 7.1–7.2</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="suggestions">
+        <button type="button" class="sug-btn" data-key="revisoes">Quantas revisões estão inclusas?</button>
+        <button type="button" class="sug-btn" data-key="hospedagem">Quem paga hospedagem e APIs?</button>
+        <button type="button" class="sug-btn" data-key="garantia">Qual o prazo de garantia?</button>
+      </div>
+
+      <form class="composer" id="askForm">
+        <input type="text" id="askInput" placeholder="Pergunte sobre cláusulas, prazos ou valores..." />
+        <button type="submit">Perguntar</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    function highlightClause(id) {
+      document.querySelectorAll('.clause').forEach(c => c.classList.remove('highlighted'));
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('highlighted');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const cite = e.target.closest('.cite-btn');
+      if (cite) highlightClause(cite.dataset.target);
+    });
+
+    document.querySelectorAll('.doc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.doc-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('activeDocName').textContent = btn.dataset.doc;
+      });
+    });
+
+    const answers = {
+      revisoes: {
+        q: 'Quantas revisões estão inclusas?',
+        a: 'A <strong>Cláusula 6.1</strong> prevê até <strong>2 rodadas de revisão</strong> sobre o escopo aprovado, desde que solicitadas em até 7 dias corridos após a homologação. Novos recursos entram como aditivo.',
+        target: 'clausula-6',
+        cite: 'Pág. 4 · Cláusula 6.1'
+      },
+      hospedagem: {
+        q: 'Quem paga hospedagem e APIs?',
+        a: 'Segundo a <strong>Cláusula 8.1</strong>, domínio, hospedagem e chaves de API ficam diretamente na conta e no faturamento da contratante, que mantém controle total dos acessos.',
+        target: 'clausula-8',
+        cite: 'Pág. 4 · Cláusula 8.1'
+      },
+      garantia: {
+        q: 'Qual o prazo de garantia?',
+        a: 'A <strong>Cláusula 9.1</strong> define garantia de <strong>30 dias corridos</strong> após a aprovação final apenas para correção de defeitos técnicos, sem vínculo de manutenção mensal.',
+        target: 'clausula-9',
+        cite: 'Pág. 4 · Cláusula 9.1'
+      }
+    };
+
+    function addQA(q, a, target, cite) {
+      const list = document.getElementById('chatList');
+      const qEl = document.createElement('div');
+      qEl.className = 'q-msg';
+      qEl.textContent = q;
+      list.appendChild(qEl);
+
+      const aEl = document.createElement('div');
+      aEl.className = 'a-msg';
+      aEl.innerHTML = `${a}<div class="cite-row"><button type="button" class="cite-btn" data-target="${target}">${cite}</button></div>`;
+      list.appendChild(aEl);
+      list.scrollTop = list.scrollHeight;
+      highlightClause(target);
+    }
+
+    document.querySelectorAll('.sug-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = answers[btn.dataset.key];
+        addQA(item.q, item.a, item.target, item.cite);
+      });
+    });
+
+    document.getElementById('askForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('askInput');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      addQA(
+        q,
+        'Localizei a referência correspondente no documento indexado. A resposta é restrita ao texto das cláusulas para evitar interpretações fora do contrato.',
+        'clausula-7',
+        'Pág. 4 · Cláusula 7'
+      );
+    });
+  </script>
+</body>
+</html>

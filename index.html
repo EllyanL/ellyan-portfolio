@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="2049-violet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ellyan@arch — Web Dev &amp; Applied AI</title>
+  <meta name="description" content="Portfólio de Ellyan Gonzalez — Desenvolvedor Web & Engenheiro de IA Aplicada (React, Python, LLMs, RAG, APIs)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Blade Runner 2049 Atmospheric Canvas (Rain + Holographic Dust on Pure Black) -->
+  <canvas id="brCanvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Hyprland Waybar -->
+  <header class="waybar" role="banner">
+    <div class="wb-group wb-left">
+      <a href="#ws-home" class="wb-pill arch-pill" title="Arch Linux + Hyprland">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1.5c-1.1 2.7-1.9 4.5-3.2 7.2.8.8 1.8 1.7 3.4 2.8-1.7-.7-2.9-1.4-3.8-2.1-1.7 3.5-4.3 8.5-7.4 13.1 3.7-2.1 6.6-3.4 9.2-3.9-.1-.5-.2-1.1-.2-1.7v-.1c.1-2.2 1.2-3.9 2.5-3.8 1.3.1 2.3 1.9 2.2 4.1 0 .4-.1.8-.2 1.2 2.6.5 5.4 1.8 9 3.9-.7-1.3-1.4-2.5-2-3.6-1-.8-2.1-1.8-4.2-2.9 1.5.4 2.5.8 3.4 1.3C16.2 8.2 15.2 6 12 1.5z"/>
+        </svg>
+        <span>arch::2049</span>
+      </a>
+      <nav class="wb-pill workspaces" aria-label="Workspaces">
+        <a href="#ws-home" class="ws active" data-ws="ws-home">1:home</a>
+        <a href="#ws-projects" class="ws" data-ws="ws-projects">2:projects</a>
+        <a href="#ws-stack" class="ws" data-ws="ws-stack">3:stack</a>
+        <a href="#ws-contact" class="ws" data-ws="ws-contact">4:contact</a>
+      </nav>
+    </div>
+
+    <div class="wb-group wb-center">
+      <div class="wb-pill window-title">
+        <span class="dot-live"></span>
+        <span id="activeWinTitle">ellyan@arch: ~/portfolio</span>
+        <span class="sep">//</span>
+        <span id="clockBrt">--:--:--</span>
+      </div>
+    </div>
+
+    <div class="wb-group wb-right">
+      <button type="button" class="wb-pill wb-btn" id="themeBtn" title="Alternar tema Blade Runner">
+        <span class="swatch-dot"></span>
+        <span id="themeLabel">2049-violet</span>
+      </button>
+      <button type="button" class="wb-pill wb-btn" id="langBtn" title="Alternar idioma / Switch language">
+        <strong id="langLabel">PT</strong> / <span id="langOther">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="hypr-grid">
+    <!-- WORKSPACE 1: FASTFETCH + INTERACTIVE TERMINAL -->
+    <section class="tile-row row-hero" id="ws-home">
+      <!-- Tile 1: Fastfetch + Hero -->
+      <article class="win reveal" style="--delay: 0.05s" data-title="fastfetch — ellyan@arch">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span class="win-name">alacritty — fastfetch</span>
+          <span class="win-tag">hyprland · tile 01</span>
+        </div>
+        <div class="win-body">
+          <div class="fetch-layout">
+            <pre class="ascii-art glitch-hover" aria-label="Arch Linux ASCII Art">
+                   -`
+                  .o+`
+                 `ooo/
+                `+oooo:
+               `+oooooo:
+               -+oooooo+:
+             `/:-:++oooo+:
+            `/++++/+++++++:
+           `/++++++++++++++:
+          `/+++ooooooooooooo/`
+         ./ooosssso++osssssso+`
+        .oossssso-````/ossssss+`
+       -osssssso.      :ssssssso.
+      :osssssss/        osssso+++.
+     /ossssssss/        +ssssooo/-
+   `/ossssso+/:-        -:/+osssso+-
+  `+sso+:-`                 `.-/+oso:
+ `++:.                           `-/+/
+ .`                                 `/
+</pre>
+            <div class="fetch-info">
+              <div class="fetch-user"><strong>ellyan</strong>@<strong>arch</strong> <span class="unit-id">[NEXUS-9]</span></div>
+              <div class="fetch-rule">─────────────────────────────</div>
+              <div class="kv-line"><span>OS</span> Arch Linux x86_64</div>
+              <div class="kv-line"><span>WM</span> Hyprland (Wayland)</div>
+              <div class="kv-line"><span data-i18n="ff_role_k">Função</span> <em data-i18n="ff_role_v">Dev Web &amp; IA Aplicada</em></div>
+              <div class="kv-line"><span data-i18n="ff_focus_k">Foco</span> React · Python · LLMs · RAG</div>
+              <div class="kv-line"><span data-i18n="ff_loc_k">Base</span> Brasília, BR (UTC-3)</div>
+              <div class="kv-line"><span data-i18n="ff_status_k">Status</span> <strong class="ok-txt" data-i18n="ff_status_v">disponível p/ projetos fechados</strong></div>
+              <div class="palette-bars" aria-hidden="true">
+                <i style="background:#581c87"></i>
+                <i style="background:#9333ea"></i>
+                <i style="background:#c084fc"></i>
+                <i style="background:#f472b6"></i>
+                <i style="background:#f59e0b"></i>
+                <i style="background:#ff6b35"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <h1 data-i18n="hero_h1">Crio sites rápidos e sistemas com IA que funcionam fora do protótipo.</h1>
+            <p data-i18n="hero_p">
+              Sou Ellyan Gonzalez — Engenheiro de Software focado em desenvolvimento web moderno (React, HTML/CSS/JS), integração de APIs e Inteligência Artificial aplicada (LLMs, RAG e gateways como LiteLLM).
+            </p>
+            <div class="hero-actions">
+              <a href="#ws-projects" class="btn-solid" data-i18n="cta_projects">Ver projetos ao vivo →</a>
+              <a href="#ws-contact" class="btn-ghost" data-i18n="cta_contact">Entrar em contato</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tile 2: Real Interactive Terminal -->
+      <article class="win term-win reveal" style="--delay: 0.14s" data-title="zsh — interactive shell">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span class="win-name">zsh — ~/portfolio</span>
+          <span class="win-tag">interactive · tile 02</span>
+        </div>
+        <div class="win-body term-body">
+          <div class="term-output" id="termOutput" aria-live="polite"></div>
+          <div class="quick-cmds">
+            <button type="button" data-cmd="help">help</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="radar">radar</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="baseline">baseline</button>
+            <button type="button" data-cmd="theme">theme</button>
+            <button type="button" data-cmd="clear">clear</button>
+          </div>
+          <form class="term-input-row" id="termForm" autocomplete="off">
+            <label for="termInput" class="prompt">
+              <span class="p-user">ellyan</span><span class="p-at">@arch</span><span class="p-dir"> ~/portfolio</span><span class="p-sym"> ❯</span>
+            </label>
+            <input id="termInput" type="text" spellcheck="false" placeholder="digite 'help' ou clique acima..." />
+            <span class="cursor-block" aria-hidden="true"></span>
+          </form>
+        </div>
+      </article>
+    </section>
+
+    <!-- WORKSPACE 2: LIVE PROJECTS SHOWCASE -->
+    <section class="section-block" id="ws-projects">
+      <div class="sec-banner reveal" style="--delay: 0.2s">
+        <span class="sec-path">~/projects <span class="amber-code">// 04 BUILDS</span></span>
+        <span class="sec-hint" data-i18n="proj_hint">3 demos interativos ao vivo + 1 sistema autônomo em produção</span>
+      </div>
+
+      <div class="proj-grid">
+        <!-- Project 1 -->
+        <article class="win proj-card tilt-card reveal" style="--delay: 0.24s" data-title="preview — instituto-nogueira">
+          <div class="win-bar">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <span class="win-name">01 · instituto-nogueira.html</span>
+            <span class="win-tag live-tag">LIVE DEMO</span>
+          </div>
+          <a href="./demos/01-clinica-odonto/index.html" target="_blank" rel="noopener" class="proj-thumb">
+            <img src="./demos/01-clinica-odonto/assets/hero-clinic.jpg" alt="Preview do site Instituto Nogueira" loading="lazy" />
+          </a>
+          <div class="win-body proj-body">
+            <h2 data-i18n="p1_title">Instituto Nogueira · Clínica Editorial</h2>
+            <p data-i18n="p1_desc">Site institucional com direção visual editorial, tipografia clássica, especialidades numeradas e agendamento responsivo para clínicas e consultórios.</p>
+            <div class="tags">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Editorial UI</span>
+            </div>
+            <a href="./demos/01-clinica-odonto/index.html" target="_blank" rel="noopener" class="proj-link" data-i18n="open_demo">Abrir demo ao vivo ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="win proj-card tilt-card reveal" style="--delay: 0.3s" data-title="preview — bruno-rocha-training">
+          <div class="win-bar">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <span class="win-name">02 · bruno-rocha.html</span>
+            <span class="win-tag live-tag">LIVE DEMO</span>
+          </div>
+          <a href="./demos/02-consultoria-fitness/index.html" target="_blank" rel="noopener" class="proj-thumb">
+            <img src="./demos/02-consultoria-fitness/assets/hero-training.jpg" alt="Preview do site Bruno Rocha Treinamento" loading="lazy" />
+          </a>
+          <div class="win-body proj-body">
+            <h2 data-i18n="p2_title">Bruno Rocha · Consultoria &amp; Planos</h2>
+            <p data-i18n="p2_desc">Página de serviços em design suíço de alto contraste, com alternância interativa de cobrança (Mensal/Trimestral), método em etapas e FAQ.</p>
+            <div class="tags">
+              <span>React-ready</span><span>Swiss UI</span><span>Pricing UI</span><span>Responsive</span>
+            </div>
+            <a href="./demos/02-consultoria-fitness/index.html" target="_blank" rel="noopener" class="proj-link" data-i18n="open_demo">Abrir demo ao vivo ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="win proj-card tilt-card reveal" style="--delay: 0.36s" data-title="preview — verba-rag-app">
+          <div class="win-bar">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <span class="win-name">03 · verba-contract-rag.app</span>
+            <span class="win-tag live-tag">LIVE DEMO</span>
+          </div>
+          <a href="./demos/03-assistente-ia-rag/index.html" target="_blank" rel="noopener" class="proj-thumb ascii-thumb">
+            <pre>
+┌──────────────┬───────────────────────────┬────────────────────┐
+│ docs/        │ CONTRATO · PÁG. 4         │ VERBA AI · RAG     │
+│ ▸ contrato   │                           │ &gt; Qual a multa de  │
+│   anexo.pdf  │ █████████████████████████ │   cancelamento?    │
+│   sla.docx   │ █ Cláusula 7.2: 10% ... █ │                    │
+│              │ █████████████████████████ │ [Pág.4 · Cláus. 7] │
+└──────────────┴───────────────────────────┴────────────────────┘
+            </pre>
+          </a>
+          <div class="win-body proj-body">
+            <h2 data-i18n="p3_title">Verba · Consulta de Contratos com IA (RAG)</h2>
+            <p data-i18n="p3_desc">Aplicação web em tela dividida com visualizador de contrato + chat de IA fundamentado que grifa automaticamente a cláusula citada.</p>
+            <div class="tags">
+              <span>React</span><span>LLMs / RAG</span><span>LiteLLM</span><span>Python API</span>
+            </div>
+            <a href="./demos/03-assistente-ia-rag/index.html" target="_blank" rel="noopener" class="proj-link" data-i18n="open_demo">Abrir demo ao vivo ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 4: Freela Radar Technical Case -->
+        <article class="win proj-card tilt-card reveal" style="--delay: 0.42s" data-title="case — freela-radar-bot">
+          <div class="win-bar">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <span class="win-name">04 · freela-radar · production</span>
+            <span class="win-tag case-tag">CASE IA</span>
+          </div>
+          <div class="proj-thumb ascii-thumb radar-thumb">
+            <pre>
+ [Freelancer API] ──┐
+                    ├──▶ [Triagem IA 2 Etapas] ──▶ [Telegram Bot]
+ [Gmail IMAP] ──────┘      Gemini + Groq Fallback    /resumo /negociar
+                                  │
+                                  ▼
+                       [GitHub Actions + Vercel]
+                          Serverless · R$ 0/mês
+            </pre>
+          </div>
+          <div class="win-body proj-body">
+            <h2 data-i18n="p4_title">Freela Radar · Agente Autônomo de Triagem</h2>
+            <p data-i18n="p4_desc">Sistema serverless em Python + FastAPI que monitora APIs e e-mails em tempo real, ranqueia oportunidades com Gemini/Groq e entrega análises + copiloto de negociação no Telegram.</p>
+            <div class="tags">
+              <span>Python</span><span>FastAPI</span><span>Gemini / Groq</span><span>Telegram API</span><span>Serverless</span>
+            </div>
+            <button type="button" class="proj-link btn-as-link" id="inspectRadarBtn" data-i18n="inspect_radar">Inspecionar arquitetura no terminal →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 3 & 4: STACK.TOML + CONTACT.SH -->
+    <section class="tile-row row-bottom">
+      <article class="win reveal" style="--delay: 0.46s" id="ws-stack" data-title="nvim — stack.toml">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span class="win-name">nvim — ~/.config/ellyan/stack.toml</span>
+          <span class="win-tag">TOML · tile 03</span>
+        </div>
+        <div class="win-body">
+          <pre class="code-block"><code><span class="c-sec">[web_frontend]</span>
+<span class="c-key">core</span>     = [<span class="c-str">"React"</span>, <span class="c-str">"TypeScript"</span>, <span class="c-str">"JavaScript"</span>, <span class="c-str">"HTML5"</span>, <span class="c-str">"CSS3"</span>]
+<span class="c-key">focus</span>    = [<span class="c-str">"Landing Pages"</span>, <span class="c-str">"Sites Institucionais"</span>, <span class="c-str">"Web Apps"</span>]
+
+<span class="c-sec">[applied_ai]</span>
+<span class="c-key">systems</span>  = [<span class="c-str">"LLMs"</span>, <span class="c-str">"RAG Pipelines"</span>, <span class="c-str">"AI Agents"</span>, <span class="c-str">"LiteLLM Gateway"</span>]
+<span class="c-key">priority</span> = <span class="c-str">"estabilidade, controle de custos e uso real em produção"</span>
+
+<span class="c-sec">[backend_and_apis]</span>
+<span class="c-key">stack</span>    = [<span class="c-str">"Python"</span>, <span class="c-str">"FastAPI"</span>, <span class="c-str">"Java"</span>, <span class="c-str">"Spring Boot 3"</span>, <span class="c-str">"SQL"</span>]
+<span class="c-key">env</span>      = [<span class="c-str">"Arch Linux"</span>, <span class="c-str">"Hyprland"</span>, <span class="c-str">"GitHub Actions"</span>, <span class="c-str">"Vercel"</span>]
+
+<span class="c-sec">[workflow]</span>
+<span class="c-key">scope</span>    = <span class="c-str">"escopo fechado · entregáveis claros · código limpo"</span></code></pre>
+        </div>
+      </article>
+
+      <article class="win reveal" style="--delay: 0.52s" id="ws-contact" data-title="contact.sh — links">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span class="win-name">~/.local/bin/contact.sh</span>
+          <span class="win-tag">ONLINE · tile 04</span>
+        </div>
+        <div class="win-body contact-body">
+          <h2 data-i18n="contact_h2">Vamos tirar seu projeto do papel?</h2>
+          <p data-i18n="contact_p">
+            Disponível para projetos pontuais de criação de sites, aplicações web em React, integrações de APIs e soluções com IA aplicada.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div>
+                <span class="c-label">E-MAIL</span>
+                <a href="mailto:ellyang.lopes@gmail.com">ellyang.lopes@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn" data-i18n="copy_btn">Copiar</button>
+            </div>
+
+            <a class="contact-item link-item" href="https://www.linkedin.com/in/ellyanlopes" target="_blank" rel="noopener">
+              <div>
+                <span class="c-label">LINKEDIN</span>
+                <strong>linkedin.com/in/ellyanlopes</strong>
+              </div>
+              <span class="arrow-go">↗</span>
+            </a>
+
+            <a class="contact-item link-item" href="https://github.com/EllyanL" target="_blank" rel="noopener">
+              <div>
+                <span class="c-label">GITHUB</span>
+                <strong>github.com/EllyanL</strong>
+              </div>
+              <span class="arrow-go">↗</span>
+            </a>
+          </div>
+
+          <div class="contact-foot">
+            <span>Brasília, DF · UTC-3</span>
+            <span data-i18n="footer_rice">INTERLINKED · Arch Linux + Hyprland</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Blade Runner 2049 Cinematic Baseline Easter Egg Overlay -->
+  <div class="ee-overlay" id="eeOverlay" aria-hidden="true">
+    <div class="ee-modal">
+      <div class="ee-bar">
+        <span>LAPD // BASELINE TERMINAL · NEXUS-9</span>
+        <div class="ee-controls">
+          <button type="button" id="eeMuteBtn">AUDIO: ON</button>
+          <button type="button" id="eeCloseBtn">[ ESC ]</button>
+        </div>
+      </div>
+      <div class="ee-stage">
+        <pre class="ee-donut" id="eeDonut" aria-hidden="true"></pre>
+        <div class="ee-dialogue">
+          <div class="ee-tag">POST-TRAUMATIC BASELINE TEST // 2049</div>
+          <p class="ee-prompt" id="eePrompt">
+            “A blood black nothingness began to spin. A system of cells interlinked within cells interlinked within one stem.”
+          </p>
+          <div class="ee-question" id="eeQuestion">
+            Repeat the baseline keyword: <strong>INTERLINKED</strong>
+          </div>
+          <form class="ee-form" id="eeForm" autocomplete="off">
+            <input type="text" id="eeInput" placeholder="digite: interlinked" spellcheck="false" />
+            <button type="submit" id="eeSubmitBtn">INTERLINKED</button>
+          </form>
+          <div class="ee-result" id="eeResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Btrfs Recovery Toast (for sudo rm -rf /) -->
+  <div class="btrfs-toast" id="btrfsToast" role="status" aria-live="polite"></div>
+
+  <!-- Easter Egg #3: Tiny Peeking Killer Queen (JoJo Reference - Bites The Dust) -->
+  <button type="button" class="kq-peek" id="kqBtn" title="???" aria-label="Easter egg secreto">
+    <span class="kq-menacing" aria-hidden="true">ゴゴゴ</span>
+    <svg class="kq-svg" viewBox="0 0 120 110" width="58" height="53" aria-hidden="true">
+      <!-- Peeking Killer Queen stylized silhouette (clean, no watermark) -->
+      <defs>
+        <linearGradient id="kqGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c084fc"/>
+          <stop offset="100%" stop-color="#581c87"/>
+        </linearGradient>
+      </defs>
+      <!-- Shoulders / torso peeking -->
+      <path d="M18 110 C22 86 38 78 62 78 C86 78 102 88 108 110 Z" fill="#1b1126" stroke="#c084fc" stroke-width="2"/>
+      <!-- Cat ears + head -->
+      <path d="M35 76 L29 26 L50 44 C56 41 66 41 72 44 L91 26 L86 76 C84 92 73 100 60 100 C47 100 37 92 35 76 Z" fill="url(#kqGrad)" stroke="#09070d" stroke-width="3"/>
+      <!-- Iconic vertical face shadow split -->
+      <path d="M60 42 C66 42 72 44 72 44 L91 26 L86 76 C84 92 73 100 60 100 Z" fill="#140c1f" opacity="0.65"/>
+      <!-- Inner ears -->
+      <polygon points="35,40 46,48 37,56" fill="#0d0814"/>
+      <polygon points="85,40 74,48 83,56" fill="#0d0814"/>
+      <!-- Intense JoJo eyes -->
+      <ellipse cx="48" cy="68" rx="8.5" ry="5.5" fill="#fff" stroke="#09070d" stroke-width="2"/>
+      <ellipse cx="72" cy="68" rx="8.5" ry="5.5" fill="#fff" stroke="#09070d" stroke-width="2"/>
+      <circle cx="49" cy="68" r="2.7" fill="#09070d"/>
+      <circle cx="71" cy="68" r="2.7" fill="#09070d"/>
+      <circle cx="49.8" cy="67" r="0.9" fill="#f59e0b"/>
+      <circle cx="71.8" cy="67" r="0.9" fill="#f59e0b"/>
+      <!-- Gloved hand raised with golden cat-skull emblem -->
+      <path d="M12 108 L14 66 C14 58 20 56 24 62 L24 46 C24 40 31 40 31 47 L33 62 L38 78 L34 108 Z" fill="#0f172a" stroke="#c084fc" stroke-width="2"/>
+      <circle cx="24" cy="84" r="7.5" fill="#f59e0b" stroke="#09070d" stroke-width="1.6"/>
+      <circle cx="21.5" cy="83" r="1.4" fill="#09070d"/>
+      <circle cx="26.5" cy="83" r="1.4" fill="#09070d"/>
+      <path d="M22 87.5 L26 87.5" stroke="#09070d" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- Bites The Dust ASCII Black Hole Singularity Overlay -->
+  <div class="btd-void" id="btdVoid" aria-hidden="true">
+    <pre class="btd-ascii-vortex" id="btdAscii" aria-hidden="true"></pre>
+    <div class="btd-caption" id="btdCaption">
+      <div class="btd-kanji">ゴゴゴゴ</div>
+      <div class="btd-title">KILLER QUEEN · BITES THE DUST</div>
+      <div class="btd-clock" id="btdClock">⏪ REWINDING TIMELINE...</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

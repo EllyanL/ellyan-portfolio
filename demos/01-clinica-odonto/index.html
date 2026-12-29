@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instituto Nogueira — Odontologia Estética e Reabilitação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f2ec;
+      --paper-2: #ede7de;
+      --white: #fdfcfa;
+      --ink: #1d1a17;
+      --ink-2: #575049;
+      --muted: #847b71;
+      --line: #dcd4c9;
+      --bronze: #7a5c43;
+      --dark: #1f2421;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--paper); color: var(--ink);
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(1200px, 90%); margin: 0 auto; }
+
+    /* Minimal editorial header */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 242, 236, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 40;
+    }
+    .nav {
+      height: 78px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .wordmark {
+      text-decoration: none; color: var(--ink);
+      display: flex; flex-direction: column; line-height: 1.1;
+    }
+    .wordmark strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem; font-weight: 600; letter-spacing: 0.01em;
+    }
+    .wordmark span {
+      font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--muted);
+    }
+    nav ul { display: flex; gap: 34px; list-style: none; }
+    nav a {
+      text-decoration: none; color: var(--ink-2); font-size: 0.88rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--ink); }
+    .nav-cta {
+      text-decoration: none; color: var(--white); background: var(--dark);
+      padding: 11px 22px; font-size: 0.84rem; font-weight: 500; letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--bronze); }
+
+    /* Asymmetric Editorial Hero */
+    .hero { padding: 56px 0 88px; }
+    .hero-top {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: end;
+      margin-bottom: 42px;
+    }
+    .kicker {
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--bronze); font-weight: 600; margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 5vw, 4.45rem);
+      font-weight: 500; line-height: 1.04; letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    h1 em { font-style: italic; color: var(--bronze); font-weight: 400; }
+    .hero-copy { padding-bottom: 8px; }
+    .hero-copy p { color: var(--ink-2); font-size: 0.98rem; margin-bottom: 24px; max-width: 410px; }
+    .link-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .btn-dark {
+      display: inline-block; text-decoration: none; background: var(--dark); color: var(--white);
+      padding: 14px 28px; font-size: 0.86rem; font-weight: 500; letter-spacing: 0.03em;
+      border: none; cursor: pointer; font-family: inherit; transition: background 0.2s;
+    }
+    .btn-dark:hover { background: var(--bronze); }
+    .text-link {
+      text-decoration: none; color: var(--ink); font-size: 0.86rem; font-weight: 500;
+      border-bottom: 1px solid var(--ink); padding-bottom: 3px;
+    }
+
+    .hero-photo-frame {
+      position: relative; overflow: hidden; background: var(--paper-2);
+      aspect-ratio: 16 / 9;
+    }
+    .hero-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .photo-caption {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 14px; font-size: 0.78rem; color: var(--muted);
+      border-bottom: 1px solid var(--line); padding-bottom: 18px;
+    }
+
+    /* Numbered Treatments List (replaces generic 3-icon cards) */
+    .treatments { padding: 72px 0; }
+    .sec-grid { display: grid; grid-template-columns: 0.36fr 0.64fr; gap: 48px; align-items: start; }
+    .sec-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 500; line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .sec-sub { color: var(--ink-2); font-size: 0.93rem; max-width: 300px; }
+
+    .treat-list { border-top: 1px solid var(--line); }
+    .treat-row {
+      display: grid; grid-template-columns: 56px 1fr 220px; gap: 20px; align-items: baseline;
+      padding: 26px 0; border-bottom: 1px solid var(--line); transition: padding-left 0.2s;
+    }
+    .treat-row:hover { padding-left: 8px; }
+    .treat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--bronze); }
+    .treat-row h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .treat-row p { font-size: 0.91rem; color: var(--ink-2); }
+    .treat-tag { text-align: right; font-size: 0.78rem; color: var(--muted); }
+
+    /* Doctor / Clinic story with real portrait */
+    .story { padding: 84px 0; background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .story-grid { display: grid; grid-template-columns: 0.44fr 0.56fr; gap: 64px; align-items: center; }
+    .portrait-wrap { aspect-ratio: 3 / 4; overflow: hidden; background: var(--paper-2); }
+    .portrait-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .story-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.75rem, 2.6vw, 2.35rem); font-weight: 400; font-style: italic;
+      line-height: 1.28; color: var(--ink); margin-bottom: 24px;
+    }
+    .story-body { color: var(--ink-2); font-size: 0.95rem; margin-bottom: 28px; max-width: 520px; }
+    .creds {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+      padding-top: 24px; border-top: 1px solid var(--line);
+    }
+    .creds strong { display: block; font-size: 0.9rem; color: var(--ink); margin-bottom: 2px; }
+    .creds span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Understated Appointment Section */
+    .booking { padding: 88px 0; }
+    .booking-grid { display: grid; grid-template-columns: 0.45fr 0.55fr; gap: 60px; align-items: start; }
+    .info-blocks { margin-top: 30px; display: grid; gap: 18px; }
+    .info-blocks div { padding-top: 14px; border-top: 1px solid var(--line); }
+    .info-blocks strong { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 4px; }
+    .info-blocks p { font-size: 0.93rem; color: var(--ink); }
+
+    form.clean-form {
+      background: var(--white); border: 1px solid var(--line); padding: 38px;
+      display: grid; gap: 18px;
+    }
+    .field label {
+      display: block; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); margin-bottom: 6px; font-weight: 600;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; border: none; border-bottom: 1px solid var(--line); background: transparent;
+      padding: 10px 2px; font-family: inherit; font-size: 0.95rem; color: var(--ink);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-bottom-color: var(--ink);
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .confirm-msg {
+      display: none; padding: 12px 14px; background: #edf3ee; color: #264a30;
+      font-size: 0.88rem; border-left: 3px solid #3c6e4b;
+    }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .foot-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 900px) {
+      .hero-top, .sec-grid, .story-grid, .booking-grid, .treat-row, .two-col { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      .treat-tag { text-align: left; }
+      form.clean-form { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="wordmark">
+        <strong>Instituto Nogueira</strong>
+        <span>Odontologia & Estética</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#especialidades">Especialidades</a></li>
+          <li><a href="#clinica">A Clínica</a></li>
+          <li><a href="#consulta">Agendamento</a></li>
+        </ul>
+      </nav>
+      <a href="#consulta" class="nav-cta">Agendar consulta</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <div class="kicker">Odontologia de precisão · Atendimento individual</div>
+            <h1>Estética dental pensada para parecer <em>naturalmente sua</em>.</h1>
+          </div>
+          <div class="hero-copy">
+            <p>
+              Planejamento digital do sorriso, lentes em cerâmica, implantes guiados e ortodontia invisível em um ambiente calmo, pontual e sem pressa.
+            </p>
+            <div class="link-row">
+              <a href="#consulta" class="btn-dark">Solicitar avaliação</a>
+              <a href="#especialidades" class="text-link">Ver especialidades</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo-frame">
+          <img src="assets/hero-clinic.jpg" alt="Sala de atendimento e recepção minimalista do Instituto Nogueira" />
+        </div>
+        <div class="photo-caption">
+          <span>Consultório com escaneamento intraoral 3D e protocolos minimamente invasivos</span>
+          <span>Seg a Sex · 08h às 19h</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="treatments" id="especialidades">
+      <div class="wrap sec-grid">
+        <div>
+          <div class="kicker">Especialidades</div>
+          <h2 class="sec-title">Cada caso começa ouvindo o paciente.</h2>
+          <p class="sec-sub">Antes de qualquer procedimento, fazemos escaneamento completo e mostramos uma prévia realista do resultado.</p>
+        </div>
+
+        <div class="treat-list">
+          <article class="treat-row">
+            <span class="treat-num">01</span>
+            <div>
+              <h3>Lentes e Facetas em Cerâmica</h3>
+              <p>Correção de formato, proporção e cor respeitando o contorno facial, sem desgastes desnecessários.</p>
+            </div>
+            <span class="treat-tag">Planejamento 3D</span>
+          </article>
+          <article class="treat-row">
+            <span class="treat-num">02</span>
+            <div>
+              <h3>Implantes e Reabilitação Oral</h3>
+              <p>Cirurgia guiada por computador para devolução funcional e estética com pós-operatório mais tranquilo.</p>
+            </div>
+            <span class="treat-tag">Cirurgia guiada</span>
+          </article>
+          <article class="treat-row">
+            <span class="treat-num">03</span>
+            <div>
+              <h3>Alinhadores Transparentes</h3>
+              <p>Ortodontia discreta e removível com acompanhamento digital da movimentação dentária a cada etapa.</p>
+            </div>
+            <span class="treat-tag">Simulação prévia</span>
+          </article>
+          <article class="treat-row">
+            <span class="treat-num">04</span>
+            <div>
+              <h3>Prevenção e Clareamento Supervisionado</h3>
+              <p>Protocolos de profilaxia ultrassônica e clareamento seguro para sensibilidade controlada.</p>
+            </div>
+            <span class="treat-tag">Manutenção semestral</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="clinica">
+      <div class="wrap story-grid">
+        <div class="portrait-wrap">
+          <img src="assets/dra-camila.jpg" alt="Dra. Camila Nogueira no consultório" />
+        </div>
+        <div>
+          <div class="kicker">Direção clínica</div>
+          <blockquote class="story-quote">
+            “Um bom trabalho odontológico não chama atenção para o procedimento — ele devolve leveza ao sorriso.”
+          </blockquote>
+          <p class="story-body">
+            À frente do Instituto Nogueira há 11 anos, a Dra. Camila Nogueira conduz cada plano de tratamento com tempo reservado de consulta, fotografia clínica e parceria direta com laboratórios artesanais de prótese.
+          </p>
+          <div class="creds">
+            <div>
+              <strong>Dra. Camila Nogueira</strong>
+              <span>Especialista em Dentística e Prótese</span>
+            </div>
+            <div>
+              <strong>Atendimento sob horário marcado</strong>
+              <span>Sem sala de espera lotada</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="consulta">
+      <div class="wrap booking-grid">
+        <div>
+          <div class="kicker">Primeira consulta</div>
+          <h2 class="sec-title">Agende sua avaliação inicial.</h2>
+          <p style="color:var(--ink-2); font-size:0.94rem;">
+            Deixe seu nome e melhor período. Nossa recepção retorna com os horários disponíveis para a semana.
+          </p>
+          <div class="info-blocks">
+            <div>
+              <strong>Horário de atendimento</strong>
+              <p>Segunda a sexta, das 08h às 19h · Sábados sob agenda</p>
+            </div>
+            <div>
+              <strong>Localização</strong>
+              <p>Edifício Lago Corporate, Sala 408 · Estacionamento no local</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="clean-form" id="clinicForm">
+          <div class="two-col">
+            <div class="field">
+              <label for="nome">Nome</label>
+              <input id="nome" type="text" placeholder="Como prefere ser chamado(a)" required />
+            </div>
+            <div class="field">
+              <label for="fone">WhatsApp</label>
+              <input id="fone" type="tel" placeholder="(00) 00000-0000" required />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="proc">Interesse principal</label>
+              <select id="proc" required>
+                <option value="">Selecione</option>
+                <option>Avaliação inicial / Limpeza</option>
+                <option>Lentes ou clareamento</option>
+                <option>Alinhadores invisíveis</option>
+                <option>Implantes / Reabilitação</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="periodo">Melhor período</label>
+              <select id="periodo">
+                <option>Manhã (08h – 12h)</option>
+                <option>Tarde (13h – 18h)</option>
+                <option>Fim de tarde (após 17h)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="obs">Observações (opcional)</label>
+            <textarea id="obs" rows="2" placeholder="Conte brevemente se há alguma urgência ou preferência de dia"></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn-dark">Solicitar horário</button>
+          </div>
+          <div class="confirm-msg" id="clinicConfirm">
+            Solicitação recebida. Nossa recepção entrará em contato com os horários disponíveis.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-flex">
+      <span>Instituto Nogueira · Odontologia Estética e Reabilitação</span>
+      <span>Projeto modelo demonstrativo</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('clinicForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('clinicConfirm').style.display = 'block';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

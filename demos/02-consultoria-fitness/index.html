@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno Rocha — Treinamento e Consultoria Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --stone: #f4f3ef;
+      --ink: #111111;
+      --ink-2: #474747;
+      --muted: #767676;
+      --line: #e4e2dc;
+      --rust: #c2410c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.58; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(1200px, 90%); margin: 0 auto; }
+
+    /* Swiss Topbar */
+    header {
+      border-bottom: 1px solid var(--ink); background: var(--bg);
+      position: sticky; top: 0; z-index: 40;
+    }
+    .nav { height: 70px; display: flex; justify-content: space-between; align-items: center; }
+    .brand {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem;
+      letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none; color: var(--ink);
+    }
+    .brand span { color: var(--rust); }
+    nav ul { display: flex; gap: 30px; list-style: none; }
+    nav a { text-decoration: none; color: var(--ink-2); font-size: 0.86rem; font-weight: 500; }
+    nav a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+      font-size: 0.86rem; letter-spacing: 0.01em; text-decoration: none;
+      border: 1.5px solid var(--ink); cursor: pointer; transition: 0.18s;
+    }
+    .btn-black { background: var(--ink); color: #fff; }
+    .btn-black:hover { background: var(--rust); border-color: var(--rust); }
+    .btn-white { background: transparent; color: var(--ink); }
+    .btn-white:hover { background: var(--ink); color: #fff; }
+
+    /* Split Editorial Hero */
+    .hero { padding: 54px 0 80px; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 52px; align-items: center; }
+    .label-top {
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--rust);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.45rem, 4.4vw, 3.85rem);
+      font-weight: 700; line-height: 1.02; letter-spacing: -0.035em;
+      margin-bottom: 22px;
+    }
+    .hero-lead {
+      font-size: 1rem; color: var(--ink-2); max-width: 440px; margin-bottom: 30px;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 42px; }
+    .facts {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding-top: 22px; border-top: 1px solid var(--line);
+    }
+    .facts strong {
+      display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .facts span { font-size: 0.78rem; color: var(--muted); }
+
+    .hero-media { position: relative; }
+    .hero-media img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+      background: var(--stone);
+    }
+    .media-bar {
+      display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted);
+      padding-top: 10px;
+    }
+
+    /* Method Band */
+    .method { background: var(--stone); padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .band-head {
+      display: flex; justify-content: space-between; align-items: end; gap: 24px;
+      margin-bottom: 40px; flex-wrap: wrap;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.85rem, 3vw, 2.55rem);
+      line-height: 1.08; letter-spacing: -0.03em;
+    }
+    .band-head p { max-width: 400px; color: var(--ink-2); font-size: 0.93rem; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+    .step { padding: 28px 28px 28px 0; border-right: 1px solid var(--line); }
+    .step:not(:first-child) { padding-left: 28px; }
+    .step:last-child { border-right: none; padding-right: 0; }
+    .step-n {
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.84rem; font-weight: 700;
+      color: var(--rust); margin-bottom: 12px; display: block;
+    }
+    .step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-bottom: 8px; }
+    .step p { font-size: 0.9rem; color: var(--ink-2); }
+
+    /* Clean Tabular Pricing (Zero Neon) */
+    .pricing { padding: 84px 0; border-bottom: 1px solid var(--line); }
+    .price-head {
+      display: flex; justify-content: space-between; align-items: end; gap: 24px;
+      margin-bottom: 36px; flex-wrap: wrap;
+    }
+    .switcher {
+      display: inline-flex; border: 1.5px solid var(--ink);
+    }
+    .sw-btn {
+      padding: 9px 18px; border: none; background: transparent; color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer;
+    }
+    .sw-btn.active { background: var(--ink); color: #fff; }
+
+    .plan-table { border-top: 1.5px solid var(--ink); }
+    .plan-row {
+      display: grid; grid-template-columns: 0.28fr 0.42fr 0.16fr 0.14fr; gap: 24px;
+      align-items: center; padding: 30px 20px; border-bottom: 1px solid var(--line);
+      transition: background 0.15s;
+    }
+    .plan-row.highlight { background: var(--stone); }
+    .plan-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; }
+    .plan-badge {
+      display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+      font-weight: 700; color: var(--rust); margin-bottom: 4px;
+    }
+    .plan-sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .plan-feats { list-style: none; display: grid; gap: 6px; font-size: 0.89rem; color: var(--ink-2); }
+    .plan-feats li::before { content: "— "; color: var(--rust); font-weight: 700; }
+    .plan-price { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+    .plan-price small { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 500; font-family: 'Inter', sans-serif; }
+
+    /* FAQ */
+    .faq { padding: 76px 0; }
+    .faq-grid { display: grid; grid-template-columns: 0.36fr 0.64fr; gap: 48px; align-items: start; }
+    .faq-list { border-top: 1px solid var(--ink); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-btn {
+      width: 100%; text-align: left; padding: 20px 0; background: none; border: none;
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.04rem; font-weight: 600;
+      color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; gap: 16px;
+    }
+    .faq-ans { display: none; padding: 0 0 20px; font-size: 0.92rem; color: var(--ink-2); max-width: 600px; }
+    .faq-item.open .faq-ans { display: block; }
+
+    footer {
+      border-top: 1px solid var(--ink); padding: 26px 0; font-size: 0.8rem; color: var(--muted);
+    }
+    .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .steps, .plan-row, .faq-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      .step { border-right: none; border-bottom: 1px solid var(--line); padding: 22px 0 !important; }
+      .plan-row { padding: 24px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">Bruno Rocha<span>.</span></a>
+      <nav>
+        <ul>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+      <a href="#planos" class="btn btn-black">Ver planos</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="label-top">Consultoria de força e condicionamento</div>
+          <h1>Treino real, estruturado para caber na sua semana.</h1>
+          <p class="hero-lead">
+            Planilhas individualizadas para academia ou casa, revisão semanal de execução por vídeo e progressão de carga sem promessas milagrosas.
+          </p>
+          <div class="cta-row">
+            <a href="#planos" class="btn btn-black">Escolher plano</a>
+            <a href="#metodo" class="btn btn-white">Conhecer o método</a>
+          </div>
+          <div class="facts">
+            <div><strong>380+</strong><span>Alunos acompanhados</span></div>
+            <div><strong>48h</strong><span>Entrega do protocolo</span></div>
+            <div><strong>100%</strong><span>Treino individual</span></div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="assets/hero-training.jpg" alt="Atleta realizando treino funcional com kettlebell em estúdio iluminado" />
+          <div class="media-bar">
+            <span>Força · Hipertrofia · Mobilidade</span>
+            <span>Acompanhamento Online</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method" id="metodo">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Como funciona o acompanhamento</h2>
+          <p>Sem planilha copiada. Tudo parte da sua rotina, histórico de lesões e equipamentos disponíveis.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">01 / AVALIAÇÃO</span>
+            <h3>Diagnóstico inicial</h3>
+            <p>Você preenche a anamnese detalhada e envia fotos/vídeos curtos de movimento para mapearmos prioridades.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">02 / PERIODIZAÇÃO</span>
+            <h3>Treino no aplicativo</h3>
+            <p>Em até 48h seu ciclo de 4 semanas fica liberado com séries, intervalos, cargas alvo e vídeos demonstrativos.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">03 / AJUSTE</span>
+            <h3>Feedback contínuo</h3>
+            <p>Revisão de técnica por vídeo e ajustes de volume conforme sua resposta física e agenda da semana.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="planos">
+      <div class="wrap">
+        <div class="price-head">
+          <div>
+            <div class="label-top">Investimento</div>
+            <h2>Planos sem fidelidade escondida</h2>
+          </div>
+          <div class="switcher">
+            <button type="button" class="sw-btn active" data-mode="m">Mensal</button>
+            <button type="button" class="sw-btn" data-mode="t">Trimestral (-20%)</button>
+          </div>
+        </div>
+
+        <div class="plan-table">
+          <div class="plan-row">
+            <div>
+              <div class="plan-name">Base</div>
+              <div class="plan-sub">Para quem já treina e quer estrutura clara.</div>
+            </div>
+            <ul class="plan-feats">
+              <li>Anamnese completa e ciclo mensal personalizado</li>
+              <li>Acesso ao app com vídeos de execução</li>
+              <li>Revisão de planilha a cada 30 dias</li>
+            </ul>
+            <div class="plan-price" data-m="R$ 159" data-t="R$ 127">R$ 159<small>/mês</small></div>
+            <div><a href="#duvidas" class="btn btn-white" style="width:100%;">Selecionar</a></div>
+          </div>
+
+          <div class="plan-row highlight">
+            <div>
+              <span class="plan-badge">Mais procurado</span>
+              <div class="plan-name">Acompanhamento Pro</div>
+              <div class="plan-sub">Ideal para evolução consistente com correção técnica.</div>
+            </div>
+            <ul class="plan-feats">
+              <li>Tudo do plano Base</li>
+              <li>Análise de execução por vídeo toda semana</li>
+              <li>Check-in quinzenal com ajuste de carga e volume</li>
+              <li>Canal direto de dúvidas de segunda a sábado</li>
+            </ul>
+            <div class="plan-price" data-m="R$ 249" data-t="R$ 199">R$ 249<small>/mês</small></div>
+            <div><a href="#duvidas" class="btn btn-black" style="width:100%;">Selecionar</a></div>
+          </div>
+
+          <div class="plan-row">
+            <div>
+              <div class="plan-name">Individual 1:1</div>
+              <div class="plan-sub">Para metas específicas, corrida ou retorno de lesão.</div>
+            </div>
+            <ul class="plan-feats">
+              <li>Tudo do Acompanhamento Pro</li>
+              <li>2 chamadas de vídeo mensais de revisão</li>
+              <li>Protocolo dedicado de mobilidade e prevenção</li>
+            </ul>
+            <div class="plan-price" data-m="R$ 420" data-t="R$ 336">R$ 420<small>/mês</small></div>
+            <div><a href="#duvidas" class="btn btn-white" style="width:100%;">Selecionar</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="duvidas">
+      <div class="wrap faq-grid">
+        <div>
+          <div class="label-top">Perguntas comuns</div>
+          <h2>Antes de começar</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-btn">Serve para quem está voltando a treinar agora? <span>−</span></button>
+            <div class="faq-ans">Sim. O volume inicial é adaptado para construir consistência e técnica sem exageros nas primeiras semanas.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn">Posso treinar em academia de condomínio ou em casa? <span>+</span></button>
+            <div class="faq-ans">Pode. Na avaliação você lista os equipamentos que tem à disposição e toda a periodização é montada em cima disso.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn">Quanto tempo por dia preciso ter disponível? <span>+</span></button>
+            <div class="faq-ans">Trabalhamos muito bem com sessões de 40 a 55 minutos, 3 a 5 vezes por semana — você define sua disponibilidade real.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>Bruno Rocha · Treinamento e Consultoria Online</span>
+      <span>Projeto modelo demonstrativo</span>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.sw-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        document.querySelectorAll('.plan-price').forEach(el => {
+          el.innerHTML = el.dataset[mode] + '<small>/mês</small>';
+        });
+      });
+    });
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const open = item.classList.toggle('open');
+        btn.querySelector('span').textContent = open ? '−' : '+';
+      });
+    });
+  </script>
+</body>
+</html>
