@@ -9,15 +9,16 @@
   const I18N = {
     pt: {
       ff_role_k: 'Função',
-      ff_role_v: 'Dev Web & IA Aplicada',
+      ff_role_v: 'Applied AI (LLMs) & Web Design',
       ff_focus_k: 'Foco',
       ff_loc_k: 'Base',
       ff_status_k: 'Status',
       ff_status_v: 'disponível p/ projetos fechados',
-      hero_h1: 'Crio sites rápidos e sistemas com IA que funcionam fora do protótipo.',
+      hero_h1: 'Engenharia de LLMs e IA Aplicada com Web Design sob medida.',
       hero_p:
-        'Sou Ellyan Gonzalez — Engenheiro de Software focado em desenvolvimento web moderno (React, HTML/CSS/JS), integração de APIs e Inteligência Artificial aplicada (LLMs, RAG e gateways como LiteLLM).',
+        'Sou Ellyan Gonzalez — Engenheiro de Software com 3+ anos levando LLMs, pipelines RAG, agentes de IA e gateways (LiteLLM) para produção, aliado a Web Design autoral, UI/UX responsivo e desenvolvimento em React, Python e APIs.',
       cta_projects: 'Ver projetos ao vivo →',
+      cta_resume: 'Currículo (EN / PDF)',
       cta_contact: 'Entrar em contato',
       proj_hint: '3 demos interativos ao vivo + 1 sistema autônomo em produção',
       p1_title: 'Instituto Nogueira · Clínica Editorial',
@@ -44,15 +45,16 @@
     },
     en: {
       ff_role_k: 'Role',
-      ff_role_v: 'Web Dev & Applied AI',
+      ff_role_v: 'Applied AI (LLMs) & Web Design',
       ff_focus_k: 'Focus',
       ff_loc_k: 'Base',
       ff_status_k: 'Status',
       ff_status_v: 'open for fixed-scope projects',
-      hero_h1: 'I build fast websites and practical AI systems that work beyond demos.',
+      hero_h1: 'Applied AI & LLM engineering paired with bespoke Web Design.',
       hero_p:
-        "I'm Ellyan Gonzalez — a Software Engineer focused on modern web development (React, HTML/CSS/JS), API integrations, and Applied AI (LLMs, RAG pipelines, and LiteLLM gateways).",
+        "I'm Ellyan Gonzalez — a Software Engineer with 3+ years bringing LLMs, RAG pipelines, AI agents, and LiteLLM gateways to production, combined with bespoke Web Design, responsive UI/UX, React, Python, and APIs.",
       cta_projects: 'Explore live projects →',
+      cta_resume: 'Resume (EN / PDF)',
       cta_contact: 'Get in touch',
       proj_hint: '3 live interactive demos + 1 autonomous production AI system',
       p1_title: 'Instituto Nogueira · Editorial Clinic Site',
@@ -425,6 +427,12 @@
       case 'lang':
         applyLang(lang === 'pt' ? 'en' : 'pt');
         printLine(`locale → ${lang.toUpperCase()}`, 't-accent');
+        break;
+
+      case 'cv':
+      case 'resume':
+        printLine('opening English ATS resume (./resume.html)...', 't-accent');
+        window.open('./resume.html', '_blank', 'noopener');
         break;
 
       case 'contact':

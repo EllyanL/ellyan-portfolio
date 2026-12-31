@@ -42,6 +42,9 @@
     </div>
 
     <div class="wb-group wb-right">
+      <a href="./resume.html" class="wb-pill wb-btn" title="Currículo em Inglês (PDF / Web)">
+        <span>CV</span>
+      </a>
       <button type="button" class="wb-pill wb-btn" id="themeBtn" title="Alternar tema Blade Runner">
         <span class="swatch-dot"></span>
         <span id="themeLabel">2049-violet</span>
@@ -90,8 +93,8 @@
               <div class="fetch-rule">─────────────────────────────</div>
               <div class="kv-line"><span>OS</span> Arch Linux x86_64</div>
               <div class="kv-line"><span>WM</span> Hyprland (Wayland)</div>
-              <div class="kv-line"><span data-i18n="ff_role_k">Função</span> <em data-i18n="ff_role_v">Dev Web &amp; IA Aplicada</em></div>
-              <div class="kv-line"><span data-i18n="ff_focus_k">Foco</span> React · Python · LLMs · RAG</div>
+              <div class="kv-line"><span data-i18n="ff_role_k">Função</span> <em data-i18n="ff_role_v">Applied AI (LLMs) &amp; Web Design</em></div>
+              <div class="kv-line"><span data-i18n="ff_focus_k">Foco</span> LLMs · RAG · LiteLLM · React · UI/UX</div>
               <div class="kv-line"><span data-i18n="ff_loc_k">Base</span> Brasília, BR (UTC-3)</div>
               <div class="kv-line"><span data-i18n="ff_status_k">Status</span> <strong class="ok-txt" data-i18n="ff_status_v">disponível p/ projetos fechados</strong></div>
               <div class="palette-bars" aria-hidden="true">
@@ -106,12 +109,13 @@
           </div>
 
           <div class="hero-copy">
-            <h1 data-i18n="hero_h1">Crio sites rápidos e sistemas com IA que funcionam fora do protótipo.</h1>
+            <h1 data-i18n="hero_h1">Engenharia de LLMs e IA Aplicada com Web Design sob medida.</h1>
             <p data-i18n="hero_p">
-              Sou Ellyan Gonzalez — Engenheiro de Software focado em desenvolvimento web moderno (React, HTML/CSS/JS), integração de APIs e Inteligência Artificial aplicada (LLMs, RAG e gateways como LiteLLM).
+              Sou Ellyan Gonzalez — Engenheiro de Software com 3+ anos levando LLMs, pipelines RAG, agentes de IA e gateways (LiteLLM) para produção, aliado a Web Design autoral, UI/UX responsivo e desenvolvimento em React, Python e APIs.
             </p>
             <div class="hero-actions">
               <a href="#ws-projects" class="btn-solid" data-i18n="cta_projects">Ver projetos ao vivo →</a>
+              <a href="./resume.html" class="btn-ghost" data-i18n="cta_resume">Currículo (EN / PDF)</a>
               <a href="#ws-contact" class="btn-ghost" data-i18n="cta_contact">Entrar em contato</a>
             </div>
           </div>
@@ -262,20 +266,18 @@
           <span class="win-tag">TOML · tile 03</span>
         </div>
         <div class="win-body">
-          <pre class="code-block"><code><span class="c-sec">[web_frontend]</span>
-<span class="c-key">core</span>     = [<span class="c-str">"React"</span>, <span class="c-str">"TypeScript"</span>, <span class="c-str">"JavaScript"</span>, <span class="c-str">"HTML5"</span>, <span class="c-str">"CSS3"</span>]
-<span class="c-key">focus</span>    = [<span class="c-str">"Landing Pages"</span>, <span class="c-str">"Sites Institucionais"</span>, <span class="c-str">"Web Apps"</span>]
+          <pre class="code-block"><code><span class="c-sec">[llms_and_applied_ai]</span>
+<span class="c-key">systems</span>  = [<span class="c-str">"LLMs (Gemini, OpenAI, Llama)"</span>, <span class="c-str">"RAG Pipelines"</span>, <span class="c-str">"AI Agents"</span>]
+<span class="c-key">ops</span>      = [<span class="c-str">"LiteLLM Gateway"</span>, <span class="c-str">"Prompt &amp; Output Eval"</span>, <span class="c-str">"AI Governance"</span>]
+<span class="c-key">priority</span> = <span class="c-str">"estabilidade, avaliação rigorosa e controle de custos"</span>
 
-<span class="c-sec">[applied_ai]</span>
-<span class="c-key">systems</span>  = [<span class="c-str">"LLMs"</span>, <span class="c-str">"RAG Pipelines"</span>, <span class="c-str">"AI Agents"</span>, <span class="c-str">"LiteLLM Gateway"</span>]
-<span class="c-key">priority</span> = <span class="c-str">"estabilidade, controle de custos e uso real em produção"</span>
+<span class="c-sec">[web_design_and_frontend]</span>
+<span class="c-key">craft</span>    = [<span class="c-str">"Web Design Autoral"</span>, <span class="c-str">"UI/UX Responsivo"</span>, <span class="c-str">"Editorial &amp; Swiss UI"</span>]
+<span class="c-key">core</span>     = [<span class="c-str">"React"</span>, <span class="c-str">"TypeScript"</span>, <span class="c-str">"JavaScript"</span>, <span class="c-str">"HTML5"</span>, <span class="c-str">"CSS3"</span>]
 
 <span class="c-sec">[backend_and_apis]</span>
 <span class="c-key">stack</span>    = [<span class="c-str">"Python"</span>, <span class="c-str">"FastAPI"</span>, <span class="c-str">"Java"</span>, <span class="c-str">"Spring Boot 3"</span>, <span class="c-str">"SQL"</span>]
-<span class="c-key">env</span>      = [<span class="c-str">"Arch Linux"</span>, <span class="c-str">"Hyprland"</span>, <span class="c-str">"GitHub Actions"</span>, <span class="c-str">"Vercel"</span>]
-
-<span class="c-sec">[workflow]</span>
-<span class="c-key">scope</span>    = <span class="c-str">"escopo fechado · entregáveis claros · código limpo"</span></code></pre>
+<span class="c-key">env</span>      = [<span class="c-str">"Arch Linux"</span>, <span class="c-str">"Hyprland"</span>, <span class="c-str">"GitHub Actions"</span>, <span class="c-str">"Vercel"</span>]</code></pre>
         </div>
       </article>
 
@@ -299,6 +301,14 @@
               </div>
               <button type="button" class="copy-btn" id="copyEmailBtn" data-i18n="copy_btn">Copiar</button>
             </div>
+
+            <a class="contact-item link-item" href="./Ellyan_Gonzalez_Resume_EN.pdf" download>
+              <div>
+                <span class="c-label">RESUME / CV (EN · PDF)</span>
+                <strong>Ellyan_Gonzalez_Resume_EN.pdf</strong>
+              </div>
+              <span class="arrow-go">⬇</span>
+            </a>
 
             <a class="contact-item link-item" href="https://www.linkedin.com/in/ellyanlopes" target="_blank" rel="noopener">
               <div>
