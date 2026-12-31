@@ -1,7 +1,7 @@
 (() => {
   const THEMES = ['2049-violet', 'obsidian-purple', 'las-vegas-2049'];
   let themeIdx = 0;
-  let lang = 'pt';
+  let lang = 'en';
   let overdrive = false;
   const history = [];
   let historyPtr = -1;
